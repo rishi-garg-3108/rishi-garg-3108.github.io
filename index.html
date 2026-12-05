@@ -1,617 +1,430 @@
-<!--
-This is a starter template for your personal GitHub Pages website.
-Instructions:
-1. Create a repository named <username>.github.io (replace <username> with your GitHub username).
-2. Add these files to the root of the repo (index.html, styles.css, mypic.jpeg, Rishi_Garg_CV.pdf).
-3. Commit and push. Your site will be live at https://<username>.github.io
-4. Customize the content below.
--->
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rishi Garg | Home</title>
-  <meta name="description" content="Personal website of Rishi Garg">
+  <title>Rishi Garg | AI Engineer | Data Scientist</title>
+  <meta name="description" content="Personal website of Rishi Garg, AI Engineer and Data Scientist working on Generative AI, Agentic AI, NLP and machine learning.">
+  <meta property="og:title" content="Rishi Garg | AI Engineer | Data Scientist">
+  <meta property="og:description" content="Gen AI, Agentic AI, ML, Deep Learning, NLP, LLMs, Explainability. MS in Computer Science (AI), University of Paderborn, Germany.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b1220">
 
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Dark is the default. Only switch to light if the visitor chose it before. -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
 
-  <!-- Font Awesome 6.5.1 (REQUIRED for X icon) -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    crossorigin="anonymous"
-    referrerpolicy="no-referrer"
-  />
+  <!-- Fonts and icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 
-  <!-- Styles -->
- <style>
-  :root {
-    --primary: #2563eb;
-    --text-main: #1f2937;
-    --text-muted: #6b7280;
-    --bg-light: #f8fafc;
-    --card-bg: #ffffff;
-    --border-light: #e5e7eb;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    font-family: 'Poppins', sans-serif;
-    color: var(--text-main);
-    line-height: 1.7;
-    background-color: var(--bg-light);
-  }
-
-  a {
-    color: var(--primary);
-    text-decoration: none;
-  }
-
-  a:hover {
-    text-decoration: underline;
-  }
-  .cv-note {
-  margin-top: 1.5rem;
-  text-align: center;
-}
-
-.cv-note hr {
-  width: 60px;
-  border: none;
-  border-top: 2px solid var(--border-light);
-  margin: 0 auto 0.8rem;
-}
-
-.cv-note p {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin: 0;
-}
-
-.project-title {
-  color: var(--primary);      /* blue */
-  font-size: 1.25rem;
-  font-weight: 500;
-  margin-bottom: 0.4rem;
-}
-.project-meta {
-  display: flex;
-  gap: 1rem;
-  font-size: 0.9rem;
-  color: #6b7280; /* muted gray */
-  margin-bottom: 0.6rem;
-}
-
-.project-location {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-
-/* ================= EDUCATION ================= */
-
-#education {
-  position: relative;
-}
-
-.education-item {
-  background: var(--card-bg);
-  border: 1px solid var(--border-light);
-  border-radius: 8px;
-  padding: 1.2rem 1.4rem;
-  margin-bottom: 1rem;
-}
-
-.education-item h3 {
-  margin: 0;
-  font-size: 1.05rem;
-  font-weight: 500;
-  color: var(--text-main);
-}
-
-.education-meta {
-  margin-top: 0.3rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-
-
-  /* ================= PROJECT TIMELINE ================= */
-
-/* Timeline container */
-.timeline {
-  position: relative;
-  margin-left: 1.5rem;
-  border-left: 2px solid var(--border-light);
-}
-
-/* Each timeline item */
-.timeline-item {
-  position: relative;
-  margin-bottom: 2.5rem;
-}
-
-/* Timeline dot */
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -10px;
-  top: 6px;
-  width: 12px;
-  height: 12px;
-  background-color: var(--primary);
-  border-radius: 50%;
-}
-
-/* Timeline content spacing (IMPORTANT FIX) */
-.timeline-content {
-  padding-left: 1.5rem;   /* pushes text away from dot */
-}
-
-/* Project title */
-.timeline-content h3 {
-  margin-top: 0;
-}
-
-
-
-    /* ================= HEADER ================= */
-
-    .header-container {
-      display: flex;
-      align-items: center;
-      gap: 2.5rem;
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 3rem 1rem;
-    }
-
-  .profile-photo {
-    width: 220px;        /* increased size */
-    height: 220px;
-    object-fit: contain; /* IMPORTANT: prevents cropping */
-    border-radius: 8px;
-    background-color: #f5f5f5; /* optional, looks clean */
-  }
-
-
-    .header-text h1 {
-      font-size: 3rem;
-      font-weight: 500;
-      margin: 0;
-    }
-
-    .header-text h2 {
-      font-size: 1.25rem;
-      font-weight: 400;
-      color: #555;
-      margin: 0.5rem 0 1.2rem;
-    }
-
-    .cv-link {
-      display: inline-block;
-      padding: 0.5rem 1.2rem;
-      border: 1px solid #333;
-      border-radius: 4px;
-      text-decoration: none;
-      font-size: 0.95rem;
-    }
-
-    /* ================= SECTIONS ================= */
-
-    section {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 2rem 1rem;
-    }
-
-    section h2 {
-      font-size: 1.6rem;
-      margin-bottom: 1rem;
-    }
-
-    /* ================= PROJECTS ================= */
-
-    #projects ul {
-      padding-left: 1.2rem;
-    }
-
-    #projects li {
-      margin-bottom: 0.6rem;
-    }
-
-    /* ================= FOOTER ================= */
-
-    footer {
-      margin-top: 3rem;
-      padding: 2rem 0;
-      background-color: #f5f5f5;
-      text-align: center;
-    }
-
-    .social-links a {
-      margin: 0 0.6rem;
-      font-size: 1.5rem;
-      text-decoration: none;
-      color: #333;
-    }
-
-    .social-links a:hover {
-      opacity: 0.7;
-    }
-
-    footer p {
-      margin-top: 1rem;
-      font-size: 0.75rem; /* reduced size */
-      color: #666;
-    }
-
-    /* ================= RESPONSIVE ================= */
-
-    @media (max-width: 768px) {
-      .header-container {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="header-container">
-    <img src="mypic2.jpeg" alt="Photo of Rishi Garg" class="profile-photo">
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <div class="header-text">
-      <h1>RISHI GARG</h1>
-      <h2>Data Scientist & AI Engineer | Generative AI · NLP · ML</h2>
-      <a href="rishi_CVds.pdf" class="cv-link" target="_blank">CV</a>
+  <!-- NAVIGATION -->
+  <nav class="nav" id="nav" aria-label="Main">
+    <div class="nav-inner">
+      <a href="#top" class="nav-brand" aria-label="Back to top" title="Back to top"><span class="brand-mark" aria-hidden="true">RG</span></a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Toggle dark mode">
+          <i class="fas fa-moon" aria-hidden="true"></i>
+        </button>
+        <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+      <img src="mypic2.jpeg" alt="Photo of Rishi Garg" class="profile-photo" width="200" height="200">
+
+      <div class="hero-text">
+        <h1>Rishi Garg</h1>
+        <p class="tagline">AI Engineer | Data Scientist</p>
+        <p class="focus">Gen AI · Agentic AI · ML · Deep Learning · NLP · LLMs · Explainability</p>
+
+        <div class="hero-buttons">
+          <a href="rishi_CVds.pdf" class="btn btn-primary" target="_blank" rel="noopener">
+            <i class="fas fa-file-pdf" aria-hidden="true"></i> View CV
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <i class="fas fa-envelope" aria-hidden="true"></i> Get in touch
+          </a>
+        </div>
+      </div>
     </div>
   </header>
 
-  <!-- ABOUT -->
-  <section id="about">
-    <h2>About Me</h2>
-    <p>
-      I am an AI Engineer and Data Scientist with 2+ years of experience and a master’s degree in Computer Science (AI)
-      from the University of Paderborn, Germany. I have worked as a research assistant at
-      <strong>Fraunhofer IEM</strong>, where I contributed on real-world,
-      industry-driven projects and built end-to-end project and POC as part of the GenAI Incubator.
-      I have been involved in scientific research projects at the university, with a focus on 
-      efficient and explainable machine learning. My master’s thesis explores lightweight, explainable models 
-      for detecting LLM-generated text, aligning with my broader interests in deep learning, model efficiency, 
-      and generative AI.
-     
-    </p>
-    <p>
-      Previously, I was a founding member of <strong>Masterji Classes</strong>, an edtech startup,
-      where I managed core operations, taught Python and data structures to 100+ students,
-      and worked as an Data Scientist developing machine learning solutions for student
-      enrollment prediction. When I’m not working, you’ll find me listening to tech podcasts or enjoying nature walks.
-    </p>
-  
-  </section>
-  <div class="cv-note">
-  <hr>
-  <p>
-    <em>For a detailed overview, explore this site. For a concise version, click on the CV above.</em>
-  </p>
-</div>
+  <main id="main">
 
-
-<!-- EXPERIENCE -->
-<section id="experience">
-  <h2>Experience</h2>
-
-  <div class="experience-item">
-    <h3>Fraunhofer IEM</h3>
-    <p class="experience-meta">
-      <strong>Research Assistant</strong> · Paderborn, Germany<br>
-      <span>Oct 2023 – Oct 2025</span>
-    </p>
-    <ul>
-      <li>Developed real-world Generative AI solutions for industrial and educational use cases.</li>
-      <li>
-        Built an MVP for an AI-powered handwriting recognition and automated grading tool using
-        <strong>GPT-4o</strong> and <strong>OpenCV</strong>; accepted for pilot testing with German educators.
-      </li>
-      <li>
-        Created synthetic datasets using GPT models and fine-tuned
-        <strong>BERT</strong>/<strong>EuroBERT</strong> for an enterprise AI assistant for <strong>WAGO</strong>.
-      </li>
-      <li>
-        Contributed to a pilot project evaluating agentic AI frameworks (e.g., <strong>AutoGen</strong>)
-        for autonomous multi-agent problem-solving.
-      </li>
-    </ul>
-  </div>
-
-  <div class="experience-item">
-    <h3>MasterJi Classes</h3>
-    <p class="experience-meta">
-      <strong>Founding Member / ML Engineer</strong> · Hybrid, India <br>
-      <span>Jan 2020 – Aug 2023</span>
-    </p>
-    <ul>
-      <li>Co-founded an EdTech startup (teaching Python) and problem-solving to students.</li>
-      <li>Designed coding curricula and mentored instructors to maintain high teaching quality.</li>
-      <li>Built operational pipelines for scheduling, enrollment, and instructor management.</li>
-      <li>
-        Supported strategy, marketing, and student engagement, helping scale the learner base.
-      </li>
-      <li>
-        Developed and deployed a lead conversion prediction system using supervised machine learning,
-         integrated via a FastAPI API to support sales prioritization and significantly reduce manual follow-up time and 
-         effort.
-      </li>
-    </ul>
-  </div>
-</section>
-
-
-
-
-
-
-
- <!-- PROJECTS -->
-<section id="projects">
-  <h2>Projects</h2>
-
-  <div class="timeline">
-
-    <!-- Project 1 -->
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-content">
-        <h3>
-           <span class="project-title">
-        Detecting AI-Generated Text with Lightweight Explainable Models
-      </span>
-        </h3>
-         <div class="project-meta">
-      <span class="project-year">2025</span>
-      <span class="project-location">📍 University of Paderborn</span>
-    </div>
-        <ul>
-          <li>
-            Fine-tuned BERT and Transformer-based Siamese Neural Network models to classify
-            AI-generated versus human-written tweets.
-          </li>
-          <li>
-            Applied hyperparameter optimization to improve model accuracy, robustness, and generalization.
-          </li>
-          <li>
-            Integrated explainability techniques to interpret model decisions and enhance transparency.
-          </li>
-        </ul>
-        <p><strong>Focus: BERT, Transformers, Hyperparameter Optimization, Explainability, PyTorch, Slurm </strong></p>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-text">
+          <p>
+            I am an AI Engineer with <strong>3.5+ years</strong> of experience building end-to-end AI solutions across Voice AI,
+            Generative AI, LLMs, RAG and NLP, backed by 5+ years of hands-on Python development.
+            I am currently a Software Engineer (AI) at <strong>Orion eSolutions Pvt Ltd</strong>, building and deploying production
+            voice AI agents on the VAPI platform with custom tools, prompt engineering and API integrations.
+            Previously, I was an AI Engineer at <strong>Fraunhofer IEM</strong>, Germany, delivering GenAI, BERT fine-tuning and
+            multi-agent (AutoGen) solutions. I hold an MS in Computer Science (AI) from the University of Paderborn, Germany,
+            and I am strong in Deep Learning, LLMs, REST API development (FastAPI, Flask) and deployment.
+          </p>
+          <p>
+            Earlier in my career, I was a founding member of <strong>Masterji Classes</strong>, an edtech startup,
+            where I managed core operations, taught Python and data structures to 100+ students,
+            and worked as a Data Scientist developing machine learning solutions for student
+            enrollment prediction. When I’m not working, you’ll find me listening to tech podcasts or enjoying nature walks.
+          </p>
+          <p class="cv-note">
+            For a detailed overview, explore this site. For a concise version, <a href="rishi_CVds.pdf" target="_blank" rel="noopener">open my CV</a>.
+          </p>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Project 2 -->
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
-      <div class="timeline-content">
-        <h3>
-          <span class="project-title">WAGO — Industry-Scale AI Chatbot Development</span>
-        </h3>
-         <div class="project-meta">
-      <span class="project-year">2025</span>
-      <span class="project-location">📍 Fraunhofer IEM</span>
-    </div>
-        <ul>
-          <li>
-            Generated a large relevant vs. irrelevant question dataset using few-shot prompting based on
-            seed examples provided by WAGO.
-          </li>
-          <li>
-            Fine-tuned and benchmarked BERT and EuroBERT models to build a robust query relevance classifier
-            for an enterprise chatbot.
-          </li>
-        </ul>
-        <p><strong>Focus: BERT, Fine-tuning, NLP, Deep Learning, PyTorch </strong></p>
+    <!-- EXPERIENCE -->
+    <section id="experience" class="alt">
+      <div class="container">
+        <h2 class="section-title">Experience</h2>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Orion eSolutions Pvt Ltd</h3>
+                <p class="role">Software Engineer (AI)</p>
+              </div>
+              <div class="meta">
+                <span><i class="far fa-calendar" aria-hidden="true"></i> April 2026 – Present</span>
+                <span><i class="fas fa-location-dot" aria-hidden="true"></i> Mohali, India</span>
+              </div>
+            </div>
+            <ul>
+              <li>
+                Design, build and deploy production-ready <strong>Voice AI agents</strong> on the <strong>VAPI</strong> platform to handle
+                real-time inbound customer phone conversations, configuring multiple assistants and tuning LLM, speech-to-text and
+                text-to-speech settings to improve response quality and call experience.
+              </li>
+              <li>
+                Write and refine system prompts using <strong>prompt engineering</strong> techniques (role definition, guardrails,
+                context handling, fallback and escalation logic) to produce accurate, natural and on-brand conversations.
+              </li>
+              <li>
+                Optimized end-to-end call latency, reducing assistant response time by ~80% (from 20+ seconds to 3–4 seconds),
+                including reducing system prompt size to lower token usage.
+              </li>
+              <li>Implemented <strong>dynamic tool calling</strong> so the assistant can handle complex decision-making during live calls.</li>
+              <li>
+                Built custom tools and hosted them with <strong>ngrok</strong>, using the ngrok URL as the VAPI server URL to test
+                tools end to end.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>Fraunhofer IEM</h3>
+                <p class="role">Research Assistant</p>
+              </div>
+              <div class="meta">
+                <span><i class="far fa-calendar" aria-hidden="true"></i> Oct 2023 – Oct 2025</span>
+                <span><i class="fas fa-location-dot" aria-hidden="true"></i> Paderborn, Germany</span>
+              </div>
+            </div>
+            <ul>
+              <li>Developed real-world Generative AI solutions for industrial and educational use cases.</li>
+              <li>
+                Built an MVP for an AI-powered handwriting recognition and automated grading tool using
+                <strong>GPT-4o</strong> and <strong>OpenCV</strong>; accepted for pilot testing with German educators.
+              </li>
+              <li>
+                Created synthetic datasets using GPT models and fine-tuned
+                <strong>BERT</strong>/<strong>EuroBERT</strong> for an enterprise AI assistant for <strong>WAGO</strong>.
+              </li>
+              <li>
+                Contributed to a pilot project evaluating agentic AI frameworks (e.g., <strong>AutoGen</strong>)
+                for autonomous multi-agent problem-solving.
+              </li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>MasterJi Classes</h3>
+                <p class="role">Founding Member / ML Engineer</p>
+              </div>
+              <div class="meta">
+                <span><i class="far fa-calendar" aria-hidden="true"></i> Jan 2020 – Aug 2023</span>
+                <span><i class="fas fa-location-dot" aria-hidden="true"></i> Hybrid, India</span>
+              </div>
+            </div>
+            <ul>
+              <li>Co-founded an EdTech startup (teaching Python) and problem-solving to students.</li>
+              <li>Designed coding curricula and mentored instructors to maintain high teaching quality.</li>
+              <li>Built operational pipelines for scheduling, enrollment, and instructor management.</li>
+              <li>Supported strategy, marketing, and student engagement, helping scale the learner base.</li>
+              <li>
+                Developed and deployed a lead conversion prediction system using supervised machine learning
+                to support sales prioritization and significantly reduce manual follow-up time and effort.
+              </li>
+            </ul>
+          </article>
+        </div>
       </div>
-    </div>
+    </section>
 
-   <!-- Project 3 -->
-<div class="timeline-item">
-  <div class="timeline-dot"></div>
-  <div class="timeline-content">
-    <h3>
-      
-      <span class="project-title">AI-Based Handwriting Recognition and Error Correction System for Education</span>
-      
-    </h3>
-    <div class="project-meta">
-      <span class="project-year">2024-2025</span>
-      <span class="project-location">📍 Fraunhofer IEM</span>
-    </div>
-    <ul>
-      <li>
-        Developed an MVP web application integrating GPT-4o with OpenCV to automatically recognize handwritten 
-        student assignments and identify spelling and grammar errors with visual highlighting.
-      </li>
-      <li>
-        The system significantly reduces the manual time and effort required by teachers for assignment correction
-         by automating text extraction, error detection, and report generation.
-      </li>
-      <li>
-        Accepted by Fraunhofer IEM under pilot testing with German school teachers
-        for usability feedback and validation.
-      </li>
-    </ul>
-    <p><strong>Focus: Generative AI, Web Development, Next.JS, OpenAI API, Flask</strong></p> </div>
-</div>
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="container">
+        <h2 class="section-title">Projects</h2>
 
-<!-- Project 4 -->
-<div class="timeline-item">
-  <div class="timeline-dot"></div>
-  <div class="timeline-content">
-    <h3>
-      <span class="project-title">requirementsGPT</span>
-    </h3>
-     <div class="project-meta">
-      <span class="project-year">2023</span>
-      <span class="project-location">📍 Fraunhofer IEM</span>
-    </div>
-    <ul>
-      <li>
-        Developed an agentic AI system using AutoGen to automate the requirements engineering lifecycle,
-        from persona analysis to system design and formal documentation.
-      </li>
-    </ul>
-    <p><strong>Focus: Generative AI, Agentic AI, OpenAI, Streamlit</strong></p>
-  </div>
-</div>
+        <div class="timeline">
 
-<!-- Project 5 -->
-<div class="timeline-item">
-  <div class="timeline-dot"></div>
-  <div class="timeline-content">
-    <h3>
-      <span class="project-title">SEPE: Student Enrollment Prediction Engine</span>
-    </h3>
-     <div class="project-meta">
-      <span class="project-year">2021</span>
-      <span class="project-location">📍 Masterji Classes</span>
-    </div>
-    <ul>
-      <li>
-        Developed a production-oriented machine learning system to predict the probability of a lead converting into a paid student enrollment.
-      </li>
-      <li>
-        Implemented data preprocessing, feature engineering, and model evaluation pipelines to ensure high prediction accuracy and reliability.
-      </li>
-      <li>
-        Trained and evaluated a probabilistic classification model.
-      </li>
-      <li>
-        Deployed the model as an API using FastAPI for integration with the company’s CRM system.
-      </li>
-    </ul>
-    <p><strong>Focus: Logistic Regression, Ensemble, Predictive Modeling, Data Science</strong></div><p>
-  </div>
-</div>
+          <article class="timeline-item">
+            <div class="meta">
+              <span class="year">2026 – Present</span>
+              <span><i class="fas fa-location-dot" aria-hidden="true"></i> Orion eSolutions Pvt Ltd</span>
+            </div>
+            <h3>Missional Agents — AI Voice Assistants</h3>
+            <ul>
+              <li>Building an AI reception assistant platform on VAPI, with conversational voice agents that use custom tools and structured prompts to complete tasks over live phone calls.</li>
+              <li>Applying prompt engineering and dynamic tool calling so agents can handle complex decision-making during live calls.</li>
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              <li>VAPI</li><li>Voice AI</li><li>Prompt Engineering</li><li>Function Calling</li><li>REST APIs</li><li>Python</li>
+            </ul>
+          </article>
 
-</section>
+          <article class="timeline-item">
+            <div class="meta">
+              <span class="year">2025</span>
+              <span><i class="fas fa-location-dot" aria-hidden="true"></i> University of Paderborn</span>
+            </div>
+            <h3>Detecting AI-Generated Text with Lightweight Explainable Models</h3>
+            <ul>
+              <li>Fine-tuned BERT and Transformer-based Siamese Neural Network models to classify AI-generated versus human-written tweets.</li>
+              <li>Applied hyperparameter optimization to improve model accuracy, robustness, and generalization.</li>
+              <li>Integrated explainability techniques to interpret model decisions and enhance transparency.</li>
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              <li>BERT</li><li>Transformers</li><li>Hyperparameter Optimization</li><li>Explainability</li><li>PyTorch</li><li>Slurm</li>
+            </ul>
+          </article>
 
-<!-- SKILLS -->
-<section id="skills">
-  <h2>Skills</h2>
+          <article class="timeline-item">
+            <div class="meta">
+              <span class="year">2025</span>
+              <span><i class="fas fa-location-dot" aria-hidden="true"></i> Fraunhofer IEM</span>
+            </div>
+            <h3>WAGO — Industry-Scale AI Chatbot Development</h3>
+            <ul>
+              <li>Generated a large relevant vs. irrelevant question dataset using few-shot prompting based on seed examples provided by WAGO.</li>
+              <li>Fine-tuned and benchmarked BERT and EuroBERT models to build a robust query relevance classifier for an enterprise chatbot.</li>
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              <li>BERT</li><li>Fine-tuning</li><li>NLP</li><li>Deep Learning</li><li>PyTorch</li>
+            </ul>
+          </article>
 
-  <p class="skills-intro">
-    I have worked across the full machine learning spectrum — from classical data science
-    and statistical models to deep learning and modern Generative AI systems.
-    My experience includes training and fine-tuning neural networks and LLMs,
-    performing systematic hyperparameter optimization using <strong>SMAC3</strong>,
-    and building end-to-end, production-ready ML solutions.
-  </p>
+          <article class="timeline-item">
+            <div class="meta">
+              <span class="year">2024–2025</span>
+              <span><i class="fas fa-location-dot" aria-hidden="true"></i> Fraunhofer IEM</span>
+            </div>
+            <h3>AI-Based Handwriting Recognition and Error Correction System for Education</h3>
+            <ul>
+              <li>Developed an MVP web application integrating GPT-4o with OpenCV to automatically recognize handwritten student assignments and identify spelling and grammar errors with visual highlighting.</li>
+              <li>The system significantly reduces the manual time and effort required by teachers for assignment correction by automating text extraction, error detection, and report generation.</li>
+              <li>Accepted by Fraunhofer IEM under pilot testing with German school teachers for usability feedback and validation.</li>
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              <li>Generative AI</li><li>Web Development</li><li>Next.js</li><li>OpenAI API</li><li>Flask</li>
+            </ul>
+          </article>
 
-  <div class="skills-grid">
+          <article class="timeline-item">
+            <div class="meta">
+              <span class="year">2023</span>
+              <span><i class="fas fa-location-dot" aria-hidden="true"></i> Fraunhofer IEM</span>
+            </div>
+            <h3>requirementsGPT</h3>
+            <ul>
+              <li>Developed an agentic AI system using AutoGen to automate the requirements engineering lifecycle, from persona analysis to system design and formal documentation.</li>
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              <li>Generative AI</li><li>Agentic AI</li><li>OpenAI</li><li>Streamlit</li>
+            </ul>
+          </article>
 
-    <div class="skill-card">
-      <h3>AI &amp; Generative AI</h3>
-      <p>
-        LLMs (BERT, Transformers), Fine-tuning, RAG,
-        Prompt Engineering, LangChain, LlamaIndex, AutoGen, VectorDB
-      </p>
-    </div>
+          <article class="timeline-item">
+            <div class="meta">
+              <span class="year">2021</span>
+              <span><i class="fas fa-location-dot" aria-hidden="true"></i> Masterji Classes</span>
+            </div>
+            <h3>SEPE: Student Enrollment Prediction Engine</h3>
+            <ul>
+              <li>Developed a production-oriented machine learning system to predict the probability of a lead converting into a paid student enrollment.</li>
+              <li>Implemented data preprocessing, feature engineering, and model evaluation pipelines to ensure high prediction accuracy and reliability.</li>
+              <li>Trained and evaluated a probabilistic classification model.</li>
+              <li>Deployed the model as an API using FastAPI for integration with the company’s CRM system.</li>
+            </ul>
+            <ul class="tags" aria-label="Technologies">
+              <li>Logistic Regression</li><li>Ensemble</li><li>Predictive Modeling</li><li>Data Science</li>
+            </ul>
+          </article>
 
-    <div class="skill-card">
-      <h3>Machine Learning &amp; Deep Learning</h3>
-      <p>
-        Regression, Classification, Clustering, Ensemble Methods,
-        Artificial Neural Networks (ANN),
-        RNN, LSTM, Siamese Networks, Hyperparameter Optimization (SMAC3)
-      </p>
-    </div>
+        </div>
+      </div>
+    </section>
 
-    <div class="skill-card">
-      <h3>Languages &amp; Frameworks</h3>
-      <p>
-        Python, PyTorch, TensorFlow, Hugging Face,
-        Flask, FastAPI, Streamlit, Next.js
-      </p>
-    </div>
+    <!-- SKILLS -->
+    <section id="skills" class="alt">
+      <div class="container">
+        <h2 class="section-title">Skills</h2>
 
-    <div class="skill-card">
-      <h3>MLOps &amp; Deployment</h3>
-      <p>
-        Model Training &amp; Evaluation, Model Serving, MLflow,
-        Docker, Git, REST API Development
-      </p>
-    </div>
+        <p class="section-intro">
+          I have worked across the full machine learning spectrum — from classical data science
+          and statistical models to deep learning and modern Generative AI systems.
+          My experience includes training and fine-tuning neural networks and LLMs,
+          performing systematic hyperparameter optimization using <strong>SMAC3</strong>,
+          and building end-to-end, production-ready ML solutions.
+          I have also worked on <strong>AI voice agents using VAPI</strong>, from prompt design to custom tool integration.
+        </p>
 
-    <div class="skill-card">
-      <h3>Systems &amp; Research Tools</h3>
-      <p>
-        Linux, Bash, Slurm (HPC),
-        Experiment Tracking, Research Prototyping
-      </p>
-    </div>
+        <div class="skills-grid">
+          <div class="card skill-card">
+            <h3><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> AI &amp; Generative AI</h3>
+            <ul class="tags">
+              <li>LLMs (BERT, Transformers)</li><li>Fine-tuning</li><li>RAG</li><li>Prompt Engineering</li>
+              <li>LangChain</li><li>LlamaIndex</li><li>AutoGen</li><li>VectorDB</li>
+            </ul>
+          </div>
 
-  </div>
-</section>
+          <div class="card skill-card">
+            <h3><i class="fas fa-microphone-lines" aria-hidden="true"></i> Voice AI Agents</h3>
+            <ul class="tags">
+              <li>VAPI</li><li>AI Voice Agents</li><li>Call Flow Design</li><li>Tool / Function Calling</li>
+              <li>Prompt Engineering</li><li>Speech-to-Text &amp; Text-to-Speech Tuning</li>
+            </ul>
+          </div>
 
+          <div class="card skill-card">
+            <h3><i class="fas fa-brain" aria-hidden="true"></i> Machine Learning &amp; Deep Learning</h3>
+            <ul class="tags">
+              <li>Regression</li><li>Classification</li><li>Clustering</li><li>Ensemble Methods</li>
+              <li>Artificial Neural Networks (ANN)</li><li>RNN</li><li>LSTM</li><li>Siamese Networks</li>
+              <li>Hyperparameter Optimization (SMAC3)</li><li>LIME</li><li>Transformer-Interpret</li>
+            </ul>
+          </div>
 
-<!-- EDUCATION -->
-<section id="education">
-  <h2>Education</h2>
+          <div class="card skill-card">
+            <h3><i class="fas fa-code" aria-hidden="true"></i> Languages &amp; Frameworks</h3>
+            <ul class="tags">
+              <li>Python</li><li>PyTorch</li><li>TensorFlow</li><li>Hugging Face</li>
+              <li>Flask</li><li>FastAPI</li><li>Streamlit</li><li>Next.js</li>
+            </ul>
+          </div>
 
-  <div class="education-item">
-    <h3>MS in Computer Science (Artificial Intelligence)</h3>
-    <p class="education-meta">
-      University of Paderborn, Germany · <span>2025</span>
-    </p>
-  </div>
+          <div class="card skill-card">
+            <h3><i class="fas fa-cloud-arrow-up" aria-hidden="true"></i> MLOps &amp; Deployment</h3>
+            <ul class="tags">
+              <li>Model Training &amp; Evaluation</li><li>Model Serving</li><li>MLflow</li>
+              <li>Docker</li><li>Git</li><li>REST API Development</li>
+            </ul>
+          </div>
 
-  <div class="education-item">
-    <h3>BTech in Computer Science and Engineering</h3>
-    <p class="education-meta">
-      DIT University, India · <span>2017</span>
-    </p>
-  </div>
-</section>
+          <div class="card skill-card">
+            <h3><i class="fas fa-terminal" aria-hidden="true"></i> Systems &amp; Research Tools</h3>
+            <ul class="tags">
+              <li>Bash</li><li>Slurm (HPC)</li><li>Experiment Tracking</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- EDUCATION -->
+    <section id="education">
+      <div class="container">
+        <h2 class="section-title">Education</h2>
 
+        <div class="cards two-col">
+          <article class="card">
+            <h3>MS in Computer Science (Artificial Intelligence)</h3>
+            <p class="meta"><span>University of Paderborn, Germany</span><span class="year">2025</span></p>
+          </article>
 
-  <!-- CONTACT -->
-  <section id="contact">
-    <h2>Contact</h2>
-    <p>Feel free to reach out via email or social platforms below.</p>
-  </section>
+          <article class="card">
+            <h3>BTech in Computer Science and Engineering</h3>
+            <p class="meta"><span>DIT University, India</span><span class="year">2017</span></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="alt">
+      <div class="container contact">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-intro">Feel free to reach out via email or social platforms below.</p>
+
+        <div class="contact-buttons">
+          <a class="btn btn-primary" href="mailto:rishigarg.posts@gmail.com">
+            <i class="fas fa-envelope" aria-hidden="true"></i> rishigarg.posts@gmail.com
+          </a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/rishi-garg-52431815a/" target="_blank" rel="noopener">
+            <i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/rishi-garg-3108" target="_blank" rel="noopener">
+            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+          </a>
+          <a class="btn btn-secondary btn-icon" href="https://x.com/RishiGa38914703" target="_blank" rel="noopener" aria-label="X (Twitter)" title="X">
+            <i class="fab fa-x-twitter" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <!-- FOOTER -->
-  <footer>
-    <div class="social-links">
-      <a href="https://github.com/rishi-garg-3108" target="_blank" aria-label="GitHub">
-        <i class="fab fa-github"></i>
-      </a>
-      <a href="https://www.linkedin.com/in/rishi-garg-52431815a/" target="_blank" aria-label="LinkedIn">
-        <i class="fab fa-linkedin"></i>
-      </a>
-      <a href="https://x.com/RishiGa38914703" target="_blank" aria-label="X">
-        <i class="fab fa-x-twitter"></i>
-      </a>
-      <a href="mailto:rishigarg.posts@gmail.com" aria-label="Email">
-        <i class="fas fa-envelope"></i>
-      </a>
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="year">2026</span> Rishi Garg. All rights reserved.</p>
+      <a href="#top" class="to-top"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to top</a>
     </div>
-
-    <p>&copy; 2025 Rishi Garg. All rights reserved.</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
